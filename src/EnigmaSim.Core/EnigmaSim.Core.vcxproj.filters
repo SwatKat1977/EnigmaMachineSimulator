@@ -1,0 +1,25 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Project ToolsVersion="4.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <ItemGroup>
+    <ClCompile Include="Plugboard.cpp" />
+    <ClCompile Include="Main.cpp" />
+    <ClCompile Include="Alphabet.cpp" />
+    <ClCompile Include="Rotor.cpp" />
+    <ClCompile Include="Utf8.cpp" />
+    <ClCompile Include="Reflector.cpp" />
+    <ClCompile Include="EnigmaMachine.cpp" />
+  </ItemGroup>
+  <ItemGroup>
+    <ClInclude Include="Plugboard.h" />
+    <ClInclude Include="Alphabet.h" />
+    <ClInclude Include="CommonDataTypes.h" />
+    <ClInclude Include="Rotor.h" />
+    <ClInclude Include="Utf8.h" />
+    <ClInclude Include="Reflector.h" />
+    <ClInclude Include="ReflectorDefinitions.h" />
+    <ClInclude Include="RotorDefinition.h" />
+    <ClInclude Include="RotorDefinitions.h" />
+    <ClInclude Include="AlphabetDefinitions.h" />
+    <ClInclude Include="EnigmaMachine.h" />
+  </ItemGroup>
+</Project>
