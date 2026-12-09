@@ -1,0 +1,38 @@
+# Visual Studio specific
+*.user
+.vs
+.idea/
+x64
+src/packages/
+
+# Coverage
+LastCoverageResults.log
+
+# Automake specific
+aclocal.m4
+autom4te.cache/
+compile
+config.guess
+config.h
+config.log
+config.status
+config.h.in
+config.h.in~
+config.sub
+configure
+configure~
+depcomp
+install-sh
+libtool
+ltmain.sh
+Makefile
+m4/
+missing
+Makefile.in
+stamp-h1
+*.la
+*.lo
+*.o
+src/test_harness/enigma_harness
+.deps
+.libs
