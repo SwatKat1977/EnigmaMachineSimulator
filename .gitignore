@@ -5,6 +5,9 @@
 x64
 src/packages/
 
+# CMake
+build/
+
 # Coverage
 LastCoverageResults.log
 
