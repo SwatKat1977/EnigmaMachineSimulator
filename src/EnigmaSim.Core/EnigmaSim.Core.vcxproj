@@ -164,6 +164,7 @@
     <ClInclude Include="RotorDefinition.h" />
     <ClInclude Include="RotorDefinitions.h" />
     <ClInclude Include="Utf8.h" />
+    <ClInclude Include="Version.h" />
   </ItemGroup>
   <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />
   <ImportGroup Label="ExtensionTargets">

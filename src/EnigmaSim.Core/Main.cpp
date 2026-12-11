@@ -24,6 +24,7 @@ Copyright 2025 SwatKat1977
 #include "MachineBuilder.h"
 #include "MachineDefinitions.h"
 #include "Utf8.h"
+#include "Version.h"
 
 void PrintCipherBlock(const std::string prefix,
                       const std::string& cipherBlock) {
@@ -119,6 +120,8 @@ void TestBarbarossaMessage() {
 }
 
 int main() {
+    std::cout << "EnigmaMachineSimulator V" << enigmasim::VERSION_STRING
+              << "\n";
     TestBDZGO();
     TestBarbarossaMessage();
 }
