@@ -24,7 +24,7 @@ along with this program.If not, see < https://www.gnu.org/licenses/>.
 
 namespace enigmasim {
 
-const Alphabet ALPHABET_ENGLISH(U"ABCDEFGHIJKLMNOPQRSTUVWXYZ");
+inline const Alphabet ALPHABET_ENGLISH(U"ABCDEFGHIJKLMNOPQRSTUVWXYZ");
 
 }   // namespace enigmasim
 

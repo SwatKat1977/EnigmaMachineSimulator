@@ -112,7 +112,7 @@ void EnigmaMachine::StepRotors() {
  */
 void EnigmaMachine::SetRotorPosition(std::size_t rotor, std::size_t index) {
     if (rotor >= rotors_.size()) {
-        throw EnigmaMachineException("Invalid rotor position");
+        throw EnigmaMachineException("No such rotor");
     }
 
     rotors_[rotor].SetPosition(index);
@@ -130,7 +130,7 @@ void EnigmaMachine::SetRotorPosition(std::size_t rotor, std::size_t index) {
  */
 std::size_t EnigmaMachine::GetRotorPosition(std::size_t rotor) const {
     if (rotor >= rotors_.size()) {
-        throw EnigmaMachineException("Invalid rotor position");
+        throw EnigmaMachineException("No such rotor");
     }
 
     return rotors_[rotor].GetPosition();
@@ -148,7 +148,7 @@ std::size_t EnigmaMachine::GetRotorPosition(std::size_t rotor) const {
  */
 void EnigmaMachine::SetRingSetting(std::size_t rotor, std::size_t ringSetting) {
     if (rotor >= rotors_.size()) {
-        throw EnigmaMachineException("Invalid rotor position");
+        throw EnigmaMachineException("No such rotor");
     }
 
     rotors_[rotor].SetRingSetting(ringSetting);
@@ -166,7 +166,7 @@ void EnigmaMachine::SetRingSetting(std::size_t rotor, std::size_t ringSetting) {
  */
 std::size_t EnigmaMachine::GetRingSetting(std::size_t rotor) const {
     if (rotor >= rotors_.size()) {
-        throw EnigmaMachineException("Invalid rotor position");
+        throw EnigmaMachineException("No such rotor");
     }
 
     return rotors_[rotor].GetRingSetting();

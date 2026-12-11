@@ -32,7 +32,7 @@ namespace enigmasim {
  *
  * @throws AlphabetException If a symbol appears more than once.
  */
-Alphabet::Alphabet(std::u32string symbols) : symbols_(symbols) {
+Alphabet::Alphabet(std::u32string symbols) : symbols_(std::move(symbols)) {
     for (std::size_t i = 0; i < symbols_.size(); ++i) {
         if (symbols_.find(symbols_[i]) != i) {
             throw AlphabetException("Duplicate symbol in alphabet");

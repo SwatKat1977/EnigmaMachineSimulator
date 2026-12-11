@@ -24,18 +24,38 @@ along with this program.If not, see < https://www.gnu.org/licenses/>.
 namespace enigmasim {
 
 // Rotor Family: Enigma I, M3, M4
-const RotorDefinition ROTOR_I    { U"EKMFLGDQVZNTOWYHXUSPAIBRCJ", U"Q" };
-const RotorDefinition ROTOR_II   { U"AJDKSIRUXBLHWTMCQGZNPYFVOE", U"E" };
-const RotorDefinition ROTOR_III  { U"BDFHJLCPRTXVZNYEIWGAKMUSQO", U"V" };
-const RotorDefinition ROTOR_IV   { U"ESOVPZJAYQUIRHXLNFTGKDCMWB", U"J" };
-const RotorDefinition ROTOR_V    { U"VZBRGITYUPSDNHLXAWMJQOFECK", U"Z" };
-const RotorDefinition ROTOR_VI   { U"JPGVOUMFYQBENHZRDKASXLICTW", U"ZM" };
-const RotorDefinition ROTOR_VII  { U"NZJHGRCXMYSWBOUFAIVLPEKQDT", U"ZM" };
-const RotorDefinition ROTOR_VIII { U"FKQHTLXOCBJSPDZRAMEWNIUYGV", U"ZM" };
+inline const RotorDefinition ROTOR_I    { "I",
+                                   U"EKMFLGDQVZNTOWYHXUSPAIBRCJ", U"Q"
+};
+inline const RotorDefinition ROTOR_II   { "II",
+                                   U"AJDKSIRUXBLHWTMCQGZNPYFVOE", U"E"
+};
+inline const RotorDefinition ROTOR_III  { "III",
+                                   U"BDFHJLCPRTXVZNYEIWGAKMUSQO", U"V"
+};
+inline const RotorDefinition ROTOR_IV   { "IV",
+                                   U"ESOVPZJAYQUIRHXLNFTGKDCMWB", U"J"
+};
+inline const RotorDefinition ROTOR_V    { "V",
+                                   U"VZBRGITYUPSDNHLXAWMJQOFECK", U"Z"
+};
+inline const RotorDefinition ROTOR_VI   { "VI",
+                                   U"JPGVOUMFYQBENHZRDKASXLICTW", U"ZM"
+};
+inline const RotorDefinition ROTOR_VII  { "VII",
+                                   U"NZJHGRCXMYSWBOUFAIVLPEKQDT", U"ZM"
+};
+inline const RotorDefinition ROTOR_VIII { "VIII",
+                                   U"FKQHTLXOCBJSPDZRAMEWNIUYGV", U"ZM"
+};
 
 // Rotor Family: M4
-const RotorDefinition ROTOR_BETA  { U"LEYJVCNIXWPBQMDRTAKZGFUHOS", U"" };
-const RotorDefinition ROTOR_GAMMA { U"FSOKANUERHMBTIYCWLQPZXVGJD", U"" };
+inline const RotorDefinition ROTOR_BETA  { "Beta",
+                                   U"LEYJVCNIXWPBQMDRTAKZGFUHOS", U""
+};
+inline const RotorDefinition ROTOR_GAMMA { "Gamma",
+                                   U"FSOKANUERHMBTIYCWLQPZXVGJD", U""
+};
 
 }   // namespace enigmasim
 
