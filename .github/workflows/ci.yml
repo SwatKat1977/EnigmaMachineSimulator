@@ -30,6 +30,9 @@ jobs:
       - name: Lint demo
         run: cpplint --recursive --root src/EnigmaSim.Demo src/EnigmaSim.Demo
 
+      - name: Lint web bridge
+        run: cpplint --recursive --root src/EnigmaSim.Web src/EnigmaSim.Web
+
   test:
     name: Test (${{ matrix.os }})
     runs-on: ${{ matrix.os }}

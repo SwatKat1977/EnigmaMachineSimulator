@@ -11,6 +11,12 @@ else()
     add_compile_options(-Wall -Wextra -Wpedantic)
 endif()
 
+# Emscripten leaves exceptions switched off unless asked.
+if(EMSCRIPTEN)
+    add_compile_options(-fexceptions)
+    add_link_options(-fexceptions)
+endif()
+
 set(CORE_DIR src/EnigmaSim.Core)
 set(TEST_DIR src/EnigmaSim.Core.Tests)
 
@@ -45,3 +51,19 @@ add_executable(enigmasim_tests
 target_include_directories(enigmasim_tests PRIVATE src/third_party/doctest)
 target_link_libraries(enigmasim_tests PRIVATE enigmasim_core)
 add_test(NAME enigmasim_tests COMMAND enigmasim_tests)
+
+# The web page, only built with Emscripten. The result is in <build>/site.
+if(EMSCRIPTEN)
+    set(WEB_DIR src/EnigmaSim.Web)
+    add_executable(enigmasim_web ${WEB_DIR}/Bridge.cpp)
+    target_link_libraries(enigmasim_web PRIVATE enigmasim_core)
+    target_link_options(enigmasim_web PRIVATE
+        -lembind -sMODULARIZE=1 -sEXPORT_NAME=createEnigma
+        # Embed the WebAssembly, so index.html works without a server.
+        -sSINGLE_FILE=1)
+    set_target_properties(enigmasim_web PROPERTIES
+        OUTPUT_NAME enigma
+        RUNTIME_OUTPUT_DIRECTORY ${CMAKE_BINARY_DIR}/site)
+    configure_file(${WEB_DIR}/index.html
+        ${CMAKE_BINARY_DIR}/site/index.html COPYONLY)
+endif()
