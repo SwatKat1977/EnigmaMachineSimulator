@@ -1,7 +1,6 @@
 <Solution>
   <Configurations>
     <Platform Name="x64" />
-    <Platform Name="x86" />
   </Configurations>
   <Project Path="EnigmaSim.Core.Tests/EnigmaSim.Core.Tests.vcxproj" Id="7a3c1e52-9b4d-4f6a-8c21-5d0e9f3b6a14" />
   <Project Path="EnigmaSim.Core/EnigmaSim.Core.vcxproj" Id="f8022cb1-e233-418c-94ee-e7336cff3868" />
