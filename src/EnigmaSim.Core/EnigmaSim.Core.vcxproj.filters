@@ -26,5 +26,6 @@
     <ClInclude Include="ReflectorDefinition.h" />
     <ClInclude Include="MachineDefinitions.h" />
     <ClInclude Include="MachineBuilder.h" />
+    <ClInclude Include="Version.h" />
   </ItemGroup>
 </Project>
