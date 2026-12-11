@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Enigma Machine Simulator</title>
+  <style>
+    body { font-family: sans-serif; max-width: 40rem; margin: 2rem auto;
+           padding: 0 1rem; }
+    textarea, output { display: block; width: 100%; box-sizing: border-box;
+                       font: 1.2rem monospace; padding: 0.5rem; }
+    output { min-height: 3rem; border: 1px solid #999; word-break: break-all; }
+    button { margin: 1rem 0; padding: 0.5rem 1.5rem; font-size: 1rem; }
+  </style>
+</head>
+<body>
+  <h1>Enigma Machine Simulator</h1>
+  <p>Enigma I, rotors I-II-III, reflector B, rings 01 01 01, start AAA,
+     no plugs.</p>
+
+  <label for="input">Message</label>
+  <textarea id="input" rows="4">AAAAA</textarea>
+  <button id="encrypt" disabled>Encrypt</button>
+
+  <label for="output">Result</label>
+  <output id="output">Loading...</output>
+
+  <script src="enigma.js"></script>
+  <script>
+    const input = document.getElementById('input');
+    const button = document.getElementById('encrypt');
+    const output = document.getElementById('output');
+
+    createEnigma().then((enigma) => {
+      button.disabled = false;
+      output.textContent = '';
+      button.addEventListener('click', () => {
+        // Show the result in groups of five, as operators wrote it.
+        const result = enigma.encrypt(input.value);
+        output.textContent = (result.match(/.{1,5}/g) || []).join(' ');
+      });
+    }).catch((error) => {
+      output.textContent = 'Could not load the simulator: ' + error;
+    });
+  </script>
+</body>
+</html>
