@@ -30,7 +30,8 @@ ctest --test-dir build --output-on-failure
 
 ### Layout
 
-- `src/EnigmaSim.Core`: the machine logic.
+- `src/EnigmaSim.Core`: the machine logic, built as a static library.
+- `src/EnigmaSim.Demo`: a console program that demonstrates it.
 - `src/EnigmaSim.Core.Tests`: unit tests, using doctest.
 
 Code style is checked with cpplint (`lint.bat`).
