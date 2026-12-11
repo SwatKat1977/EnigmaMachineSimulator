@@ -120,7 +120,7 @@ void TestBarbarossaMessage() {
 }
 
 int main() {
-    std::cout << "EnigmaMachineSimulator V" << enigmasim::VERSION_STRING 
+    std::cout << "EnigmaMachineSimulator V" << enigmasim::VERSION_STRING
               << "\n";
     TestBDZGO();
     TestBarbarossaMessage();
