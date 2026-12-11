@@ -27,7 +27,7 @@ add_library(enigmasim_core STATIC
 target_include_directories(enigmasim_core PUBLIC ${CORE_DIR})
 
 # The demo program.
-add_executable(enigmasim_demo ${CORE_DIR}/Main.cpp)
+add_executable(enigmasim_demo src/EnigmaSim.Demo/Main.cpp)
 target_link_libraries(enigmasim_demo PRIVATE enigmasim_core)
 
 # The unit tests.
