@@ -28,7 +28,7 @@ EnigmaMachine MakeMachine() {
                         enigmasim::ROTOR_III.notches);
 
     return EnigmaMachine(std::move(rotors),
-                         Reflector(kLatin, enigmasim::REFLECTOR_B),
+                         Reflector(kLatin, enigmasim::REFLECTOR_B.wiring),
                          Plugboard(kLatin));
 }
 
@@ -74,7 +74,7 @@ EnigmaMachine MakeBarbarossaMachine() {
     }
 
     return EnigmaMachine(std::move(rotors),
-                         Reflector(kLatin, enigmasim::REFLECTOR_B),
+                         Reflector(kLatin, enigmasim::REFLECTOR_B.wiring),
                          std::move(plugboard));
 }
 
@@ -105,7 +105,7 @@ TEST_CASE("Machine needs at least three rotors") {
                         enigmasim::ROTOR_II.notches);
 
     CHECK_THROWS_AS(EnigmaMachine(std::move(rotors),
-                                  Reflector(kLatin, enigmasim::REFLECTOR_B),
+                                  Reflector(kLatin, enigmasim::REFLECTOR_B.wiring),
                                   Plugboard(kLatin)),
                     enigmasim::EnigmaMachineException);
 }
@@ -277,7 +277,7 @@ TEST_CASE("Machine decrypts Barbarossa with plugs added after construction") {
     rotors.emplace_back(kLatin, enigmasim::ROTOR_V.wiring,
                         enigmasim::ROTOR_V.notches);
     EnigmaMachine machine(std::move(rotors),
-                          Reflector(kLatin, enigmasim::REFLECTOR_B),
+                          Reflector(kLatin, enigmasim::REFLECTOR_B.wiring),
                           Plugboard(kLatin));
 
     const std::u32string pairs[] = {U"AV", U"BS", U"CG", U"DL", U"FU",

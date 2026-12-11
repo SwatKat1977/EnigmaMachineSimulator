@@ -74,9 +74,9 @@ TEST_CASE("Reflector rejects an index outside the alphabet") {
 }
 
 TEST_CASE("Reflector accepts every defined reflector") {
-    CHECK_NOTHROW(Reflector(kLatin, enigmasim::REFLECTOR_A));
-    CHECK_NOTHROW(Reflector(kLatin, enigmasim::REFLECTOR_B));
-    CHECK_NOTHROW(Reflector(kLatin, enigmasim::REFLECTOR_C));
-    CHECK_NOTHROW(Reflector(kLatin, enigmasim::REFLECTOR_B_THIN));
-    CHECK_NOTHROW(Reflector(kLatin, enigmasim::REFLECTOR_C_THIN));
+    CHECK_NOTHROW(Reflector(kLatin, enigmasim::REFLECTOR_A.wiring));
+    CHECK_NOTHROW(Reflector(kLatin, enigmasim::REFLECTOR_B.wiring));
+    CHECK_NOTHROW(Reflector(kLatin, enigmasim::REFLECTOR_C.wiring));
+    CHECK_NOTHROW(Reflector(kLatin, enigmasim::REFLECTOR_B_THIN.wiring));
+    CHECK_NOTHROW(Reflector(kLatin, enigmasim::REFLECTOR_C_THIN.wiring));
 }

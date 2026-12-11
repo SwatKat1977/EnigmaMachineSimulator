@@ -20,7 +20,6 @@ along with this program.If not, see < https://www.gnu.org/licenses/>.
 #ifndef PLUGBOARD_H_
 #define PLUGBOARD_H_
 #include <string>
-#include <unordered_map>
 #include <utility>
 #include <vector>
 #include "Alphabet.h"

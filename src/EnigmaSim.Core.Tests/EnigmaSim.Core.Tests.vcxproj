@@ -47,12 +47,14 @@
   <ItemGroup>
     <ClCompile Include="..\EnigmaSim.Core\Alphabet.cpp" />
     <ClCompile Include="..\EnigmaSim.Core\EnigmaMachine.cpp" />
+    <ClCompile Include="..\EnigmaSim.Core\MachineBuilder.cpp" />
     <ClCompile Include="..\EnigmaSim.Core\Plugboard.cpp" />
     <ClCompile Include="..\EnigmaSim.Core\Reflector.cpp" />
     <ClCompile Include="..\EnigmaSim.Core\Rotor.cpp" />
     <ClCompile Include="..\EnigmaSim.Core\Utf8.cpp" />
     <ClCompile Include="AlphabetTests.cpp" />
     <ClCompile Include="EnigmaMachineTests.cpp" />
+    <ClCompile Include="MachineBuilderTests.cpp" />
     <ClCompile Include="main.cpp" />
     <ClCompile Include="PlugboardTests.cpp" />
     <ClCompile Include="ReflectorTests.cpp" />

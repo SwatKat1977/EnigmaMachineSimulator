@@ -39,6 +39,9 @@ namespace enigmasim {
  * range of Unicode code points.
  */
 struct RotorDefinition {
+    /// The name used to choose the rotor, for example "III" or "Beta".
+    std::string name;
+
     /**
      * @brief The electrical wiring configuration of the rotor.
      *

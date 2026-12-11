@@ -19,17 +19,14 @@ Copyright 2025 SwatKat1977
 */
 #include <iostream>
 #include <string>
-#include <vector>
 #include "EnigmaMachine.h"
-#include "Rotor.h"
 #include "AlphabetDefinitions.h"
-#include "Plugboard.h"
-#include "Reflector.h"
-#include "ReflectorDefinitions.h"
-#include "RotorDefinitions.h"
+#include "MachineBuilder.h"
+#include "MachineDefinitions.h"
 #include "Utf8.h"
 
-void PrintCipherBlock(std::string prefix, std::string& cipherBlock) {
+void PrintCipherBlock(const std::string prefix,
+                      const std::string& cipherBlock) {
     std::cout << prefix << "\n";
     std::size_t blockCount = 0;
     for (char character : cipherBlock) {
@@ -51,24 +48,14 @@ void PrintCipherBlock(std::string prefix, std::string& cipherBlock) {
 }
 
 void TestBDZGO() {
-    // Define test rotors
-    std::vector<enigmasim::Rotor> rotors;
-    rotors.push_back(enigmasim::Rotor(enigmasim::ALPHABET_ENGLISH,
-                                      enigmasim::ROTOR_I.wiring,
-                                      enigmasim::ROTOR_I.notches));
-    rotors.push_back(enigmasim::Rotor(enigmasim::ALPHABET_ENGLISH,
-                                      enigmasim::ROTOR_II.wiring,
-                                      enigmasim::ROTOR_II.notches));
-    rotors.push_back(enigmasim::Rotor(enigmasim::ALPHABET_ENGLISH,
-                                      enigmasim::ROTOR_III.wiring,
-                                      enigmasim::ROTOR_III.notches));
-
-    enigmasim::Reflector reflector(enigmasim::ALPHABET_ENGLISH,
-                                   enigmasim::REFLECTOR_B);
-
-    enigmasim::Plugboard plugboard(enigmasim::ALPHABET_ENGLISH, 0);
-
-    enigmasim::EnigmaMachine machine(rotors, reflector, plugboard);
+    enigmasim::MachineSettings settings{
+        { "I", "II", "III" },   // Rotors I-II-III
+        "B",                    // Reflector B
+        { 0, 0, 0 },            // Rings 01 01 01
+        { 0, 0, 0 },            // Positions AAA
+        U""                     // No plugs
+    };
+    auto machine = enigmasim::BuildMachine(enigmasim::ENIGMA_I, settings);
 
     std::string testInput = "AAAAA";
 
@@ -84,41 +71,17 @@ void TestBDZGO() {
 }
 
 void TestBarbarossaMessage() {
-    std::cout << "Barbaross Message Test" << std::endl;
+    std::cout << "Barbarossa Message Test" << std::endl;
 
-    // Rotors [left to right] : II, IV, V
-    std::vector<enigmasim::Rotor> rotors;
-    rotors.push_back(enigmasim::Rotor(enigmasim::ALPHABET_ENGLISH,
-        enigmasim::ROTOR_II.wiring,
-        enigmasim::ROTOR_II.notches));
-    rotors.push_back(enigmasim::Rotor(enigmasim::ALPHABET_ENGLISH,
-        enigmasim::ROTOR_IV.wiring,
-        enigmasim::ROTOR_IV.notches));
-    rotors.push_back(enigmasim::Rotor(enigmasim::ALPHABET_ENGLISH,
-        enigmasim::ROTOR_V.wiring,
-        enigmasim::ROTOR_V.notches));
+    enigmasim::MachineSettings settings{
+        { "II", "IV", "V"},  // Rotors [left to right] : II, IV, V
+        "B",                 // Reflector B
+        { 1, 20, 11 },       // Ring Settings: 02 21 12 (indices 1, 20, 11)
+        { 1, 11, 0 },        // Rotor positions: BLA (indices 1, 11, 0)
+        U"AV BS CG DL FU HZ IN KM OW RX"    // Plugboard wiring
+    };
 
-    // Start positions: BLA (indices 1, 11, 0)
-    rotors[0].SetPosition(1);
-    rotors[1].SetPosition(11);
-    rotors[2].SetPosition(0);
-
-    // Ring Settings: 02 21 12 (indices 1, 20, 11)
-    rotors[0].SetRingSetting(1);
-    rotors[1].SetRingSetting(20);
-    rotors[2].SetRingSetting(11);
-
-    enigmasim::Reflector reflector(enigmasim::ALPHABET_ENGLISH,
-        enigmasim::REFLECTOR_B);
-
-    enigmasim::Plugboard plugboard(enigmasim::ALPHABET_ENGLISH, 10);
-
-    enigmasim::EnigmaMachine machine(rotors, reflector, plugboard);
-
-    // Plugboard: AV BS CG DL FU HZ IN KM OW RX
-    enigmasim::ConnectPairs(&machine.GetPlugboard(),
-        enigmasim::ALPHABET_ENGLISH,
-        U"AV BS CG DL FU HZ IN KM OW RX");
+    auto machine = BuildMachine(enigmasim::ENIGMA_I, settings);
 
     std::string cipherText =
         "EDPUD NRGYS ZRCXN UYTPO MRMBO FKTBZ REZKM LXLVE FGUEY SIOZV EQMIK "
@@ -147,6 +110,12 @@ void TestBarbarossaMessage() {
     std::cout << "\n";
 
     PrintCipherBlock("Plain Text:", out);
+
+    std::string expected;
+    for (char c : plainText) {
+        if (c != ' ') expected += c;
+    }
+    std::cout << (out == expected ? "PASS" : "FAIL") << "\n";
 }
 
 int main() {

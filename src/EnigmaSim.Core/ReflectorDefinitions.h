@@ -19,18 +19,29 @@ along with this program.If not, see < https://www.gnu.org/licenses/>.
 */
 #ifndef REFLECTORDEFINITIONS_H_
 #define REFLECTORDEFINITIONS_H_
-#include <string>
+#include "ReflectorDefinition.h"
 
 namespace enigmasim {
 
 // Reflector Family: Enigma I, M3
-const std::u32string REFLECTOR_A { U"EJMZALYXVBWFCRQUONTSPIKHGD" };
-const std::u32string REFLECTOR_B { U"YRUHQSLDPXNGOKMIEBFZCWVJAT" };
-const std::u32string REFLECTOR_C { U"FVPJIAOYEDRZXWGCTKUQSBNMHL" };
+
+inline const ReflectorDefinition REFLECTOR_A{ "A",
+    U"EJMZALYXVBWFCRQUONTSPIKHGD"
+};
+inline const ReflectorDefinition REFLECTOR_B{ "B",
+    U"YRUHQSLDPXNGOKMIEBFZCWVJAT"
+};
+inline const ReflectorDefinition REFLECTOR_C{ "C",
+    U"FVPJIAOYEDRZXWGCTKUQSBNMHL"
+};
 
 // Thin reflectors: M4 only, used with Beta or Gamma
-const std::u32string REFLECTOR_B_THIN { U"ENKQAUYWJICOPBLMDXZVFTHRGS" };
-const std::u32string REFLECTOR_C_THIN { U"RDOBJNTKVEHMLFCWZAXGYIPSUQ" };
+inline const ReflectorDefinition REFLECTOR_B_THIN{ "B Thin",
+    U"ENKQAUYWJICOPBLMDXZVFTHRGS"
+};
+inline const ReflectorDefinition REFLECTOR_C_THIN{ "C Thin",
+    U"RDOBJNTKVEHMLFCWZAXGYIPSUQ"
+};
 
 }   // namespace enigmasim
 

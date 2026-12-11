@@ -8,6 +8,7 @@
     <ClCompile Include="Utf8.cpp" />
     <ClCompile Include="Reflector.cpp" />
     <ClCompile Include="EnigmaMachine.cpp" />
+    <ClCompile Include="MachineBuilder.cpp" />
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="Plugboard.h" />
@@ -21,5 +22,9 @@
     <ClInclude Include="RotorDefinitions.h" />
     <ClInclude Include="AlphabetDefinitions.h" />
     <ClInclude Include="EnigmaMachine.h" />
+    <ClInclude Include="MachineDefinition.h" />
+    <ClInclude Include="ReflectorDefinition.h" />
+    <ClInclude Include="MachineDefinitions.h" />
+    <ClInclude Include="MachineBuilder.h" />
   </ItemGroup>
 </Project>

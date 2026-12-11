@@ -141,6 +141,7 @@
   <ItemGroup>
     <ClCompile Include="Alphabet.cpp" />
     <ClCompile Include="EnigmaMachine.cpp" />
+    <ClCompile Include="MachineBuilder.cpp" />
     <ClCompile Include="Main.cpp" />
     <ClCompile Include="Plugboard.cpp" />
     <ClCompile Include="Reflector.cpp" />
@@ -152,8 +153,12 @@
     <ClInclude Include="AlphabetDefinitions.h" />
     <ClInclude Include="CommonDataTypes.h" />
     <ClInclude Include="EnigmaMachine.h" />
+    <ClInclude Include="MachineBuilder.h" />
+    <ClInclude Include="MachineDefinition.h" />
+    <ClInclude Include="MachineDefinitions.h" />
     <ClInclude Include="Plugboard.h" />
     <ClInclude Include="Reflector.h" />
+    <ClInclude Include="ReflectorDefinition.h" />
     <ClInclude Include="ReflectorDefinitions.h" />
     <ClInclude Include="Rotor.h" />
     <ClInclude Include="RotorDefinition.h" />

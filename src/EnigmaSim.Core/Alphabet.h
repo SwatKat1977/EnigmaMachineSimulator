@@ -19,6 +19,7 @@ along with this program.If not, see < https://www.gnu.org/licenses/>.
 */
 #ifndef ALPHABET_H_
 #define ALPHABET_H_
+#include <cstddef>
 #include <string>
 #include "CommonDataTypes.h"
 
